@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kutiit Culture 2026 – Tickets</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700;900&display=swap');
+  :root {
+    --orange:#f56c1e; --yellow:#f5c518; --red:#c0392b;
+    --white:#f5f0e8; --muted:#aaa; --border:rgba(245,108,30,0.25);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:#0a0500;color:var(--white);font-family:'Inter',sans-serif;min-height:100vh;overflow-x:hidden;}
+
+  /* ── HERO ── */
+  .hero{
+    position:relative;min-height:100vh;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;text-align:center;
+    padding:60px 20px 80px;overflow:hidden;
+    background:radial-gradient(ellipse at 50% 0%,#3d1200 0%,#1a0800 40%,#0a0300 100%);
+  }
+
+  /* animated fire orbs */
+  .orb{position:absolute;border-radius:50%;filter:blur(60px);pointer-events:none;animation:orbFloat 6s ease-in-out infinite;}
+  .orb1{width:500px;height:500px;background:radial-gradient(circle,rgba(245,108,30,0.35),transparent 70%);top:-100px;left:-100px;animation-delay:0s;}
+  .orb2{width:400px;height:400px;background:radial-gradient(circle,rgba(200,30,10,0.3),transparent 70%);top:10%;right:-80px;animation-delay:-2s;}
+  .orb3{width:350px;height:350px;background:radial-gradient(circle,rgba(245,197,24,0.15),transparent 70%);bottom:5%;left:10%;animation-delay:-4s;}
+  @keyframes orbFloat{0%,100%{transform:translateY(0) scale(1);}50%{transform:translateY(-30px) scale(1.08);}}
+
+  /* diagonal slash lines like the flyer */
+  .slash{position:absolute;top:0;right:0;width:55%;height:100%;pointer-events:none;overflow:hidden;}
+  .slash::before{content:'';position:absolute;top:-20%;right:-10%;width:120%;height:140%;
+    background:linear-gradient(135deg,transparent 40%,rgba(245,108,30,0.12) 41%,rgba(245,108,30,0.06) 55%,transparent 56%);
+  }
+  .slash::after{content:'';position:absolute;top:-20%;right:-10%;width:120%;height:140%;
+    background:linear-gradient(135deg,transparent 50%,rgba(200,20,0,0.08) 51%,rgba(200,20,0,0.04) 62%,transparent 63%);
+  }
+
+  /* tribal pattern overlay */
+  .tribal{position:absolute;inset:0;pointer-events:none;opacity:0.04;
+    background-image:repeating-linear-gradient(45deg,var(--orange) 0,var(--orange) 1px,transparent 0,transparent 50%),
+      repeating-linear-gradient(-45deg,var(--orange) 0,var(--orange) 1px,transparent 0,transparent 50%);
+    background-size:30px 30px;
+  }
+
+  /* floating African silhouette dancers (CSS shapes) */
+  .dancers{position:absolute;top:8%;right:4%;opacity:0.18;display:flex;gap:10px;align-items:flex-end;}
+  .dancer{width:8px;border-radius:4px;background:var(--orange);animation:dancePulse 1.5s ease-in-out infinite;}
+  .dancer:nth-child(1){height:50px;animation-delay:0s;}
+  .dancer:nth-child(2){height:70px;animation-delay:.2s;}
+  .dancer:nth-child(3){height:40px;animation-delay:.4s;}
+  .dancer:nth-child(4){height:65px;animation-delay:.6s;}
+  .dancer:nth-child(5){height:45px;animation-delay:.8s;}
+  @keyframes dancePulse{0%,100%{transform:scaleY(1);}50%{transform:scaleY(0.6);}}
+
+  /* spark particles */
+  .sparks{position:absolute;inset:0;pointer-events:none;}
+  .spark{position:absolute;width:3px;height:3px;border-radius:50%;background:var(--yellow);animation:sparkFly 4s linear infinite;opacity:0;}
+  .spark:nth-child(1){left:15%;animation-delay:0s;}
+  .spark:nth-child(2){left:35%;animation-delay:1s;}
+  .spark:nth-child(3){left:55%;animation-delay:2s;}
+  .spark:nth-child(4){left:75%;animation-delay:3s;}
+  .spark:nth-child(5){left:85%;animation-delay:1.5s;}
+  .spark:nth-child(6){left:25%;animation-delay:2.5s;}
+  @keyframes sparkFly{0%{transform:translateY(100vh) scale(0);opacity:0;}10%{opacity:1;}90%{opacity:0.5;}100%{transform:translateY(-100px) scale(1.5);opacity:0;}}
+
+  /* bottom orange paint slash like flyer */
+  .paint-slash{position:absolute;bottom:0;left:0;right:0;height:8px;
+    background:linear-gradient(90deg,transparent,var(--orange) 20%,var(--red) 50%,var(--orange) 80%,transparent);
+    box-shadow:0 0 30px rgba(245,108,30,0.8);
+  }
+
+  .hero-content{position:relative;z-index:5;max-width:640px;}
+
+  /* KALEE NATION badge */
+  .kalee-badge{
+    display:inline-block;background:transparent;
+    border:1px solid rgba(245,108,30,0.5);
+    color:rgba(255,255,255,0.7);font-family:'Bebas Neue',sans-serif;
+    font-size:12px;letter-spacing:5px;padding:4px 20px;border-radius:2px;
+    margin-bottom:10px;
+  }
+
+  .event-badge{
+    display:inline-block;background:var(--orange);color:#fff;
+    font-family:'Bebas Neue',sans-serif;font-size:14px;letter-spacing:4px;
+    padding:6px 22px;border-radius:2px;margin-bottom:20px;
+    box-shadow:0 0 30px rgba(245,108,30,0.7),0 0 60px rgba(245,108,30,0.3);
+    animation:badgeGlow 2.5s ease-in-out infinite;
+  }
+  @keyframes badgeGlow{0%,100%{box-shadow:0 0 30px rgba(245,108,30,0.7);}50%{box-shadow:0 0 50px rgba(245,108,30,1),0 0 80px rgba(245,108,30,0.4);}}
+
+  /* TICKETS ARE NOW LIVE banner like flyer */
+  .tickets-live{margin-bottom:16px;}
+  .tickets-live .line1{
+    display:block;font-family:'Bebas Neue',sans-serif;
+    font-size:clamp(28px,8vw,52px);letter-spacing:4px;
+    color:#fff;text-shadow:2px 2px 0 var(--red),-2px -2px 0 var(--red),2px -2px 0 var(--red),-2px 2px 0 var(--red);
+    line-height:1;
+  }
+  .tickets-live .line2{
+    display:block;font-family:'Bebas Neue',sans-serif;
+    font-size:clamp(40px,12vw,80px);letter-spacing:6px;line-height:1;
+    background:linear-gradient(135deg,var(--yellow) 0%,#ff9500 50%,var(--yellow) 100%);
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+    text-shadow:none;filter:drop-shadow(0 0 20px rgba(245,197,24,0.8));
+    animation:liveGlow 1.5s ease-in-out infinite;
+  }
+  @keyframes liveGlow{0%,100%{filter:drop-shadow(0 0 20px rgba(245,197,24,0.8));}50%{filter:drop-shadow(0 0 40px rgba(245,197,24,1));}}
+
+  .hero-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(72px,18vw,120px);line-height:0.88;letter-spacing:4px;margin-bottom:4px;}
+  .hero-title .kutiit{color:var(--orange);text-shadow:0 0 40px rgba(245,108,30,0.8),3px 3px 0 rgba(0,0,0,0.5);}
+  .hero-title .culture{color:var(--yellow);text-shadow:0 0 40px rgba(245,197,24,0.6),3px 3px 0 rgba(0,0,0,0.5);}
+
+  .year-badge{
+    display:inline-block;background:#000;border:2px solid var(--orange);
+    color:var(--orange);font-family:'Bebas Neue',sans-serif;font-size:18px;
+    letter-spacing:4px;padding:3px 16px;border-radius:50px;margin:8px 0 12px;
+  }
+  .hero-sub{font-size:12px;color:rgba(255,255,255,0.5);letter-spacing:4px;text-transform:uppercase;font-weight:600;margin-bottom:20px;}
+
+  /* price tag like flyer */
+  .price-tag{
+    display:inline-flex;align-items:center;gap:0;margin-bottom:22px;
+    background:rgba(0,0,0,0.5);border:1px solid rgba(245,108,30,0.4);border-radius:8px;overflow:hidden;
+  }
+  .price-label{background:var(--orange);padding:10px 16px;font-family:'Bebas Neue',sans-serif;font-size:13px;letter-spacing:2px;color:#fff;line-height:1.2;}
+  .price-label span{display:block;font-size:10px;opacity:0.8;}
+  .price-num{padding:10px 20px;font-family:'Bebas Neue',sans-serif;font-size:32px;color:#fff;letter-spacing:2px;}
+  .price-num small{font-size:13px;color:var(--muted);}
+
+  .event-meta{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;}
+  .meta-pill{background:rgba(0,0,0,0.6);border:1px solid rgba(245,108,30,0.4);border-radius:50px;padding:8px 16px;font-size:13px;font-weight:600;display:flex;align-items:center;gap:7px;backdrop-filter:blur(4px);}
+
+  .scroll-hint{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);z-index:5;color:rgba(255,255,255,0.3);font-size:11px;letter-spacing:3px;text-transform:uppercase;animation:bounce 1.8s infinite;}
+  @keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0);}50%{transform:translateX(-50%) translateY(7px);}}
+
+  /* ── DASHBOARD ── */
+  .dashboard-wrap{
+    position:relative;
+    background:linear-gradient(180deg,#080300 0%,#0d0500 100%);
+    border-top:3px solid var(--orange);
+  }
+  .dashboard-wrap::before{
+    content:'';position:absolute;inset:0;pointer-events:none;
+    background:repeating-linear-gradient(90deg,transparent,transparent 49px,rgba(245,108,30,0.03) 50px),
+      repeating-linear-gradient(0deg,transparent,transparent 49px,rgba(245,108,30,0.03) 50px);
+  }
+  .dashboard{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:40px 16px 70px;}
+  .section-label{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:4px;color:var(--yellow);margin-bottom:20px;border-left:4px solid var(--orange);padding-left:14px;text-shadow:0 0 20px rgba(245,197,24,0.3);}
+
+  /* ── TICKETS ── */
+  .ticket-grid{display:flex;flex-direction:column;gap:12px;margin-bottom:32px;}
+  .ticket-card{background:rgba(15,8,0,0.9);border:1px solid var(--border);border-radius:12px;padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;transition:border-color .2s,background .2s,transform .15s,box-shadow .15s;cursor:pointer;position:relative;overflow:hidden;}
+  .ticket-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(245,108,30,0.4),transparent);}
+  .ticket-card::after{content:'🎟';position:absolute;right:-8px;top:-8px;font-size:60px;opacity:0.04;transform:rotate(-15deg);pointer-events:none;}
+  .ticket-card:hover:not(.sold-out){border-color:var(--orange);background:rgba(245,108,30,0.08);transform:translateY(-2px);box-shadow:0 8px 28px rgba(245,108,30,0.25);}
+  .ticket-card.sold-out{opacity:.35;pointer-events:none;}
+  .ticket-card.hot{border-color:rgba(245,197,24,0.5);box-shadow:0 0 15px rgba(245,197,24,0.1);}
+  .ticket-left{flex:1;min-width:0;}
+  .ticket-name{font-weight:700;font-size:15px;margin-bottom:3px;}
+  .ticket-price{font-family:'Bebas Neue',sans-serif;font-size:26px;color:var(--orange);letter-spacing:1px;}
+  .ticket-desc{font-size:11px;color:var(--muted);margin-top:3px;}
+  .hot-tag{font-size:10px;font-weight:700;color:var(--yellow);background:rgba(245,197,24,0.1);border:1px solid rgba(245,197,24,0.4);padding:3px 10px;border-radius:4px;white-space:nowrap;display:block;margin-bottom:6px;text-align:center;}
+  .sold-out-tag{font-size:11px;font-weight:700;color:var(--red);background:rgba(192,57,43,.1);border:1px solid rgba(192,57,43,.3);padding:3px 10px;border-radius:4px;}
+  .qty-control{display:flex;align-items:center;gap:10px;}
+  .qty-btn{width:36px;height:36px;border-radius:50%;border:2px solid var(--orange);background:transparent;color:var(--orange);font-size:20px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s,transform .1s;}
+  .qty-btn:hover{background:var(--orange);color:#fff;transform:scale(1.1);}
+  .qty-num{font-family:'Bebas Neue',sans-serif;font-size:24px;min-width:28px;text-align:center;}
+  .right-block{display:flex;flex-direction:column;align-items:center;}
+
+  /* ── ORDER SUMMARY ── */
+  .order-summary{background:rgba(245,108,30,0.06);border:1px solid rgba(245,108,30,0.28);border-radius:12px;padding:18px 18px 20px;margin-bottom:20px;}
+  .order-row{display:flex;justify-content:space-between;font-size:14px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,0.06);}
+  .order-row:last-child{border-bottom:none;}
+  .order-total{font-family:'Bebas Neue',sans-serif;font-size:26px;display:flex;justify-content:space-between;align-items:center;padding-top:10px;margin-top:8px;border-top:2px solid var(--orange);}
+  .order-total .amount{color:var(--orange);}
+
+  /* ── BUY BTN ── */
+  .btn-buy{width:100%;background:linear-gradient(135deg,var(--orange) 0%,#e84e0f 100%);color:#fff;font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:4px;border:none;border-radius:12px;padding:20px;cursor:pointer;transition:opacity .2s,transform .1s;box-shadow:0 6px 30px rgba(245,108,30,0.5);}
+  .btn-buy:hover{opacity:.9;transform:translateY(-2px);}
+  .btn-buy:disabled{opacity:.3;cursor:not-allowed;transform:none;box-shadow:none;}
+
+  /* ── MODAL ── */
+  .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:100;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(6px);}
+  .modal-overlay.active{display:flex;}
+  .modal{background:linear-gradient(160deg,#140800,#0a0300);border:1px solid var(--orange);border-radius:16px;width:100%;max-width:420px;padding:28px 24px;position:relative;animation:slideUp .25s ease;box-shadow:0 20px 60px rgba(245,108,30,0.25);max-height:90vh;overflow-y:auto;}
+  .modal::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--orange),var(--yellow),var(--orange),transparent);}
+  @keyframes slideUp{from{transform:translateY(30px);opacity:0;}to{transform:translateY(0);opacity:1;}}
+  .modal-close{position:absolute;top:14px;right:18px;background:none;border:none;color:var(--muted);font-size:24px;cursor:pointer;line-height:1;}
+  .modal-title{font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--orange);letter-spacing:2px;margin-bottom:4px;}
+  .modal-subtitle{font-size:13px;color:var(--muted);margin-bottom:22px;}
+  .form-group{margin-bottom:16px;}
+  .form-label{display:block;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:6px;}
+  .form-input{width:100%;background:rgba(255,255,255,0.04);border:1.5px solid rgba(245,108,30,0.3);border-radius:8px;padding:13px 14px;color:var(--white);font-size:15px;font-family:'Inter',sans-serif;outline:none;transition:border-color .2s;}
+  .form-input:focus{border-color:var(--orange);background:rgba(245,108,30,0.05);}
+  .form-input::placeholder{color:#555;}
+  .btn-continue{width:100%;background:linear-gradient(135deg,var(--orange),#e84e0f);color:#fff;font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:3px;border:none;border-radius:8px;padding:16px;cursor:pointer;margin-top:6px;box-shadow:0 4px 20px rgba(245,108,30,0.35);transition:opacity .2s;}
+  .btn-continue:hover{opacity:.9;}
+  .payment-box{background:rgba(245,108,30,0.07);border:1.5px solid rgba(245,108,30,0.3);border-radius:12px;padding:18px;margin-bottom:18px;}
+  .paybill-label{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:4px;}
+  .paybill-value{font-family:'Bebas Neue',sans-serif;font-size:32px;color:var(--yellow);letter-spacing:3px;line-height:1;}
+  .paybill-divider{border:none;border-top:1px solid rgba(245,108,30,0.2);margin:14px 0;}
+  .pay-steps{list-style:none;counter-reset:steps;}
+  .pay-steps li{counter-increment:steps;display:flex;align-items:flex-start;gap:12px;font-size:13px;color:#ccc;margin-bottom:10px;line-height:1.5;}
+  .pay-steps li::before{content:counter(steps);background:var(--orange);color:#fff;font-family:'Bebas Neue',sans-serif;font-size:13px;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;}
+  .whatsapp-btn{width:100%;background:#25D366;color:#fff;font-family:'Bebas Neue',sans-serif;font-size:17px;letter-spacing:2px;border:none;border-radius:8px;padding:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:opacity .2s;box-shadow:0 4px 16px rgba(37,211,102,0.3);}
+  .whatsapp-btn:hover{opacity:.9;}
+  .step-back{background:none;border:none;color:var(--muted);font-size:13px;cursor:pointer;margin-bottom:16px;display:flex;align-items:center;gap:6px;padding:0;text-decoration:underline;}
+  .step-back:hover{color:var(--white);}
+  footer{text-align:center;padding:22px;font-size:12px;color:#444;border-top:1px solid rgba(245,108,30,0.15);background:#050200;}
+  footer span{color:var(--orange);}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <!-- CSS visual layers -->
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+  <div class="slash"></div>
+  <div class="tribal"></div>
+  <div class="dancers">
+    <div class="dancer"></div><div class="dancer"></div><div class="dancer"></div>
+    <div class="dancer"></div><div class="dancer"></div>
+  </div>
+  <div class="sparks">
+    <div class="spark"></div><div class="spark"></div><div class="spark"></div>
+    <div class="spark"></div><div class="spark"></div><div class="spark"></div>
+  </div>
+  <div class="paint-slash"></div>
+
+  <div class="hero-content">
+    <div class="kalee-badge">✦ KALEE NATION PRESENTS ✦</div>
+
+    <!-- TICKETS ARE NOW LIVE like flyer -->
+    <div class="tickets-live">
+      <span class="line1">TICKETS ARE NOW</span>
+      <span class="line2">LIVE!</span>
+    </div>
+
+    <!-- Main title -->
+    <div class="hero-title">
+      <div class="kutiit">Kutiit</div>
+      <div class="culture">Culture</div>
+    </div>
+    <div class="year-badge">2026</div>
+    <div class="hero-sub">Where Every Kutiit is a VIP</div>
+
+    <!-- Starting price like flyer -->
+    <div class="price-tag">
+      <div class="price-label">KALEE NATION<span>FAM</span></div>
+      <div class="price-num">899/= <small>KES</small></div>
+    </div>
+
+    <div class="event-meta">
+      <div class="meta-pill">📅 8th August 2026</div>
+      <div class="meta-pill">🕛 12PM – Late</div>
+      <div class="meta-pill">📍 Carnivore Grounds, Nairobi</div>
+    </div>
+  </div>
+  <div class="scroll-hint">↓ &nbsp; get your ticket</div>
+</div>
+
+<div class="dashboard-wrap">
+  <div class="dashboard">
+    <div class="section-label">SELECT YOUR TICKET</div>
+    <div class="ticket-grid" id="ticketGrid"></div>
+    <div class="order-summary" id="orderSummary" style="display:none">
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:14px;letter-spacing:3px;color:var(--muted);margin-bottom:12px;">ORDER SUMMARY</div>
+      <div id="orderLines"></div>
+      <div class="order-total"><span>TOTAL</span><span class="amount" id="orderTotal">KES 0</span></div>
+    </div>
+    <button class="btn-buy" id="btnBuy" disabled onclick="openModal()">🎟️ &nbsp;PURCHASE TICKETS</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="step1">
+      <div class="modal-title">YOUR DETAILS</div>
+      <div class="modal-subtitle">Enter your info to proceed with payment</div>
+      <div class="form-group">
+        <label class="form-label">M-Pesa Number</label>
+        <input class="form-input" type="tel" id="mpesaNum" placeholder="e.g. 0712 345 678">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input class="form-input" type="email" id="emailAddr" placeholder="e.g. yourname@email.com">
+      </div>
+      <button class="btn-continue" onclick="goToPayment()">CONTINUE →</button>
+    </div>
+    <div id="step2" style="display:none">
+      <button class="step-back" onclick="goBack()">← Back</button>
+      <div class="modal-title">PAY VIA M-PESA</div>
+      <div class="modal-subtitle">Follow these steps to complete your payment</div>
+      <div class="payment-box">
+        <div class="paybill-label">Paybill Number</div>
+        <div class="paybill-value">247247</div>
+        <hr class="paybill-divider">
+        <div class="paybill-label">Account Number</div>
+        <div class="paybill-value" style="font-size:22px;color:var(--orange);">1220185804110</div>
+        <hr class="paybill-divider">
+        <div class="paybill-label">Amount to Pay</div>
+        <div class="paybill-value" id="payAmount" style="color:var(--white);">KES 0</div>
+      </div>
+      <ul class="pay-steps">
+        <li>Go to <strong>M-Pesa</strong> on your phone</li>
+        <li>Select <strong>Lipa na M-Pesa → Paybill</strong></li>
+        <li>Enter Business No. <strong>247247</strong></li>
+        <li>Enter Account No. <strong>1220185804110</strong></li>
+        <li>Enter the exact amount &amp; your PIN</li>
+        <li>Screenshot the <strong>M-Pesa confirmation SMS</strong></li>
+        <li>Share your payment proof on WhatsApp to be given the ticket instantly</li>
+      </ul>
+      <button class="whatsapp-btn" onclick="sendWhatsApp()">
+        <span>💬</span> SEND PAYMENT PROOF ON WHATSAPP
+      </button>
+    </div>
+  </div>
+</div>
+
+<footer>Ticketed by <span>MadFun</span> &nbsp;|&nbsp; Kutiit Culture 2026 &copy; Kalee Nation</footer>
+
+<script>
+const TICKETS=[
+  {id:"eb", name:"Early Bird",           price:899,  desc:"🔥 Limited spots – grab it fast!", hot:true,  soldOut:false},
+  {id:"ap1",name:"Advance Phase 1",       price:1299, desc:"⚡ Selling fast – limited tickets",  hot:true,  soldOut:false},
+  {id:"ap2",name:"Advance Phase 2",       price:1999, desc:"Standard advance ticket",             hot:false, soldOut:false},
+  {id:"t2", name:"Table for 2 (Couples)",price:1499, desc:"Perfect for couples 🎉",              hot:false, soldOut:false},
+  {id:"t4", name:"Table of 4 (Friends)", price:1699, desc:"Squad table – 4 people 🔥",           hot:false, soldOut:false},
+];
+const WHATSAPP_NUMBER="254723689088";
+let quantities={};
+TICKETS.forEach(t=>quantities[t.id]=0);
+
+function renderTickets(){
+  document.getElementById("ticketGrid").innerHTML=TICKETS.map(t=>`
+    <div class="ticket-card ${t.soldOut?"sold-out":""} ${t.hot&&!t.soldOut?"hot":""}">
+      <div class="ticket-left">
+        <div class="ticket-name">${t.name}</div>
+        <div class="ticket-price">KES ${t.price.toLocaleString()}/=</div>
+        <div class="ticket-desc">${t.soldOut?"🚫 Sold Out":t.desc}</div>
+      </div>
+      ${t.soldOut
+        ?'<span class="sold-out-tag">SOLD OUT</span>'
+        :`<div class="right-block">
+            ${t.hot?'<span class="hot-tag">🔥 HOT</span>':''}
+            <div class="qty-control">
+              <button class="qty-btn" onclick="changeQty('${t.id}',-1)">−</button>
+              <span class="qty-num" id="qty-${t.id}">0</span>
+              <button class="qty-btn" onclick="changeQty('${t.id}',1)">+</button>
+            </div>
+          </div>`
+      }
+    </div>`).join("");
+}
+function changeQty(id,delta){
+  quantities[id]=Math.max(0,(quantities[id]||0)+delta);
+  document.getElementById("qty-"+id).textContent=quantities[id];
+  updateSummary();
+}
+function getTotal(){return TICKETS.reduce((s,t)=>s+(quantities[t.id]||0)*t.price,0);}
+function updateSummary(){
+  const lines=TICKETS.filter(t=>(quantities[t.id]||0)>0);
+  const total=getTotal();
+  const btn=document.getElementById("btnBuy");
+  const summary=document.getElementById("orderSummary");
+  if(!lines.length){summary.style.display="none";btn.disabled=true;return;}
+  summary.style.display="block";
+  document.getElementById("orderLines").innerHTML=lines.map(t=>`<div class="order-row"><span>${t.name} × ${quantities[t.id]}</span><span>KES ${(quantities[t.id]*t.price).toLocaleString()}</span></div>`).join("");
+  document.getElementById("orderTotal").textContent=`KES ${total.toLocaleString()}`;
+  btn.disabled=false;
+}
+function openModal(){
+  document.getElementById("modalOverlay").classList.add("active");
+  document.getElementById("step1").style.display="";
+  document.getElementById("step2").style.display="none";
+}
+function closeModal(){document.getElementById("modalOverlay").classList.remove("active");}
+function goToPayment(){
+  const m=document.getElementById("mpesaNum").value.trim();
+  const e=document.getElementById("emailAddr").value.trim();
+  if(!m){alert("Please enter your M-Pesa number.");return;}
+  if(!e||!e.includes("@")){alert("Please enter a valid email.");return;}
+  document.getElementById("payAmount").textContent=`KES ${getTotal().toLocaleString()}`;
+  document.getElementById("step1").style.display="none";
+  document.getElementById("step2").style.display="";
+}
+function goBack(){
+  document.getElementById("step1").style.display="";
+  document.getElementById("step2").style.display="none";
+}
+function sendWhatsApp(){
+  const m=document.getElementById("mpesaNum").value.trim();
+  const e=document.getElementById("emailAddr").value.trim();
+  const total=getTotal();
+  const lines=TICKETS.filter(t=>quantities[t.id]>0)
+    .map(t=>`${t.name} x${quantities[t.id]} = KES ${(quantities[t.id]*t.price).toLocaleString()}`)
+    .join("%0A");
+  const msg=`*Kutiit Culture 2026 – Ticket Payment Proof*%0A%0A${lines}%0A*Total: KES ${total.toLocaleString()}*%0A%0AM-Pesa: ${m}%0AEmail: ${e}%0A%0A_(Please attach your M-Pesa confirmation screenshot)_`;
+  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`,"_blank");
+}
+document.getElementById("modalOverlay").addEventListener("click",function(e){if(e.target===this)closeModal();});
+renderTickets();
+updateSummary();
+</script>
+</body>
+</html>
